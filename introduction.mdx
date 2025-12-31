@@ -1,0 +1,122 @@
+---
+title: Introduction to Farm Tracker
+description: Discover Farm Tracker, a comprehensive tool for managing farm operations, tracking crops, livestock, and resources efficiently.
+---
+
+## Overview
+
+Farm Tracker empowers farmers and farm managers to streamline daily operations with a user-friendly dashboard. You track crop growth cycles, monitor livestock health, manage resources like fertilizers and equipment, and generate actionable insights—all in one place. Designed for modern agriculture, it reduces manual paperwork and helps you make data-driven decisions to boost productivity and sustainability.
+
+<Callout kind="info">
+Farm Tracker targets small to medium-sized farm operations, including individual farmers and agribusiness managers handling multiple sites.
+</Callout>
+
+## Key Features
+
+Farm Tracker offers essential tools tailored for efficient farm management. Explore the core capabilities below.
+
+<Columns cols={3}>
+  <Card title="Crop Tracking" icon="database" href="#crop-tracking">
+    Monitor planting dates, growth stages, harvest readiness, and yields with visual timelines and alerts.
+  </Card>
+  <Card title="Livestock Management" icon="users" href="#livestock">
+    Track animal health records, vaccinations, breeding schedules, and feeding regimens in real-time.
+  </Card>
+  <Card title="Resource Inventory" icon="settings" href="#resources">
+    Manage supplies, equipment maintenance, and usage to prevent shortages and optimize costs.
+  </Card>
+  <Card title="Analytics Dashboard" icon="bar-chart-3" href="#analytics" horizontal>
+    Get insights on performance trends, weather impacts, and profitability forecasts.
+    <br />
+    <br />
+    Powerful reports at your fingertips.
+  </Card>
+</Columns>
+
+## Who Uses Farm Tracker
+
+Different users leverage Farm Tracker for specific needs.
+
+<Tabs>
+  <Tab title="Farmers" icon="user">
+    As a farmer, you gain hands-on control over daily tasks. Log field activities, receive mobile alerts for irrigation needs, and predict harvest times based on weather data.
+
+    ```javascript
+    // Example: Fetch crop status via API
+    const response = await fetch('https://api.example.com/v1/crops', {
+      headers: { Authorization: `Bearer ${YOUR_API_KEY}` }
+    });
+    const crops = await response.json();
+    console.log(crops); // [{ id: 1, name: 'Corn', status: 'Growing' }]
+    ```
+  </Tab>
+  <Tab title="Managers" icon="users">
+    Scale operations across multiple farms. Assign tasks to teams, review aggregated reports, and forecast budgets with historical data.
+
+    ```python
+    # Example: Query livestock via Python
+    import requests
+    response = requests.get(
+      'https://api.example.com/v1/livestock',
+      headers={'Authorization': f'Bearer {YOUR_API_KEY}'}
+    )
+    livestock = response.json()
+    print(livestock)  # [{'id': 1, 'type': 'Cattle', 'health': 'Good'}]
+    ```
+  </Tab>
+</Tabs>
+
+## Quick Start
+
+Get up and running in minutes.
+
+<Steps>
+  <Step title="Sign Up" icon="user-plus">
+    Visit `https://dashboard.example.com` and create your free account. Verify your email to unlock full access.
+  </Step>
+  <Step title="Add Your Farm" icon="map-pin">
+    Enter farm details like location, size, and soil type. This sets up your personalized dashboard.
+  </Step>
+  <Step title="Track Your First Asset" icon="plus">
+    Add a crop or livestock entry. Use the mobile app for on-the-go updates.
+
+    <CodeGroup tabs="JavaScript,Python">
+      ```javascript
+      // Add a crop example
+      await fetch('https://api.example.com/v1/crops', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${YOUR_API_KEY}` },
+        body: JSON.stringify({ name: 'Wheat', planted: '2024-03-15' })
+      });
+      ```
+      ```python
+      # Add livestock example
+      requests.post(
+        'https://api.example.com/v1/livestock',
+        json={'type': 'Sheep', 'count': 50},
+        headers={'Authorization': f'Bearer {YOUR_API_KEY}'}
+      )
+      ```
+    </CodeGroup>
+  </Step>
+  <Step title="Explore Insights" icon="bar-chart-3">
+    View your initial dashboard analytics and set up custom alerts.
+  </Step>
+</Steps>
+
+## Next Steps
+
+Dive deeper into Farm Tracker.
+
+<Columns cols={2}>
+  <Card title="Quickstart Guide" icon="rocket" href="/quickstart">
+    Complete your first full workflow.
+  </Card>
+  <Card title="Authentication" icon="lock" href="/authentication">
+    Secure your API access.
+  </Card>
+</Columns>
+
+<Callout kind="tip">
+Ready to track your farm? Head to the [Quickstart Guide](/quickstart) for hands-on setup.
+</Callout>

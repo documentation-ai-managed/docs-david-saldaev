@@ -1,0 +1,148 @@
+---
+title: Integrations with Farm Tracker
+description: Connect Farm Tracker to external services and tools to streamline your workflow and automate data flow.
+---
+
+## Overview
+
+Farm Tracker lets you integrate with external services to automate crop monitoring, weather updates, and financial reporting. You can set up webhooks for real-time notifications, connect to weather APIs for precise forecasts, export harvest data to accounting tools, and build custom integrations using our REST API.
+
+<Callout kind="info">
+  All integrations require a valid API key. Generate one in your dashboard at `https://dashboard.example.com/settings/api-keys`.
+</Callout>
+
+## Popular Integrations
+
+Discover ready-to-use connections that enhance your farm management.
+
+<Columns cols={3}>
+  <Card title="Weather APIs" icon="cloud-sun" href="#weather-setup">
+    Pull live weather data into your crop logs for better yield predictions.
+  </Card>
+  <Card title="Accounting Software" icon="dollar-sign" href="#export-data">
+    Sync harvest and expense data with QuickBooks or Xero automatically.
+  </Card>
+  <Card title="Notification Webhooks" icon="bell" href="#webhooks">
+    Get instant alerts on soil moisture levels or pest detections.
+  </Card>
+</Columns>
+
+## Webhook Setup
+
+Webhooks notify external services about events like new harvest logs or irrigation completions. You configure them in your Farm Tracker dashboard.
+
+<Steps>
+  <Step title="Create Webhook" icon="plus">
+    Navigate to `https://dashboard.example.com/integrations/webhooks` and click "New Webhook".
+    
+    Specify the target URL (e.g., `https://your-webhook-url.com/farm-updates`) and select events like `harvest.created`.
+  </Step>
+  <Step title="Test Delivery" icon="play">
+    Trigger a test event from the dashboard to verify payload delivery.
+  </Step>
+  <Step title="Secure Endpoint" icon="shield">
+    Add HMAC signature verification using your webhook secret.
+  </Step>
+</Steps>
+
+Example payload for a `harvest.created` event:
+
+<CodeGroup tabs="JSON,cURL">
+  ```json
+  {
+    "event": "harvest.created",
+    "farmId": "farm_123",
+    "data": {
+      "crop": "wheat",
+      "yield": 4500,
+      "acres": 25.5
+    },
+    "timestamp": "2024-10-15T14:30:00Z"
+  }
+  ```
+  ```bash
+  curl -X POST https://your-webhook-url.com/farm-updates \
+    -H "Content-Type: application/json" \
+    -d '{
+      "event": "harvest.created",
+      "farmId": "farm_123",
+      "data": {"crop": "wheat", "yield": 4500}
+    }'
+  ```
+</CodeGroup>
+
+<Callout kind="tip">
+  Use tools like ngrok for local testing: `ngrok http 3000`.
+</Callout>
+
+## Export Data to Accounting Software
+
+Export your farm expenses and revenues directly to popular accounting platforms.
+
+<Tabs>
+  <Tab title="QuickBooks" icon="dollar-sign">
+    Generate a CSV export from `https://dashboard.example.com/reports/exports`.
+    
+    Map fields like "Harvest Yield" to QuickBooks "Sales" items.
+    
+````csv
+Crop,Acres,Yield kg,Revenue USD
+Wheat,25.5,4500,22500
+Corn,18.2,3200,19200
+````
+  </Tab>
+  <Tab title="Xero" icon="file-text">
+    Use our API to push data via OAuth.
+    
+    <ParamField path="exports" param-type="POST" required="true">
+      Endpoint: `https://api.example.com/v1/farms/{farmId}/exports/xero`
+    </ParamField>
+    
+````javascript
+const response = await fetch('https://api.example.com/v1/farms/farm_123/exports/xero', {
+  method: 'POST',
+  headers: { 'Authorization': 'Bearer YOUR_TOKEN' },
+  body: JSON.stringify({ invoices: harvestData })
+});
+````
+  </Tab>
+</Tabs>
+
+## Custom Integrations
+
+Build tailored solutions using our REST API.
+
+<Expandable title="API Authentication" default-open="true">
+  Authenticate requests with Bearer tokens.
+  
+  <Request show-lines="true">
+    ```bash
+    curl -X GET https://api.example.com/v1/farms \
+      -H "Authorization: Bearer YOUR_API_KEY"
+    ```
+  </Request>
+</Expandable>
+
+<Expandable title="Advanced Webhook Security">
+  Verify payloads with HMAC SHA-256.
+  
+````javascript
+const crypto = require('crypto');
+const signature = crypto.createHmac('sha256', WEBHOOK_SECRET)
+  .update(payload)
+  .digest('hex');
+````
+</Expandable>
+
+## Data Flow Diagram
+
+```mermaid
+graph LR
+    A[Farm Tracker] --> B[Webhook Event]
+    B --> C[Your Service]
+    C --> D[Weather API]
+    D --> A
+    E[Accounting] --> A
+```
+
+Integrate these tools to optimize your operations and reduce manual data entry. Start with webhooks for quick wins, then explore API-driven custom flows.

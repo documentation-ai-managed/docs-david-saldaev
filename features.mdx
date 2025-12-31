@@ -1,0 +1,160 @@
+---
+title: Core Features of Farm Tracker
+description: Learn about the essential tools for daily farm management, including tracking and reporting capabilities.
+---
+
+## Overview
+
+Farm Tracker provides essential tools to streamline your daily operations. You track crops, manage livestock, log resources and expenses, and generate reports effortlessly. These features integrate seamlessly through the dashboard at `https://dashboard.example.com` and the API at `https://api.example.com`.
+
+<Columns cols={2}>
+  <Card title="Crop Tracking" icon="sprout" href="#crop-tracking">
+    Monitor planting cycles, growth stages, and yields.
+  </Card>
+  <Card title="Livestock Management" icon="cow" href="#livestock">
+    Maintain inventory and health records.
+  </Card>
+  <Card title="Resource Logging" icon="package" href="#resources">
+    Track supplies, equipment, and expenses.
+  </Card>
+  <Card title="Reporting" icon="bar-chart-3" href="#reports">
+    Generate insights with customizable reports.
+  </Card>
+</Columns>
+
+## Crop and Planting Tracking
+
+Track your planting schedules and harvest predictions with precise tools. Log seed varieties, planting dates, and expected yields to optimize future seasons.
+
+<Steps>
+  <Step title="Add a Crop" icon="plus">
+    Navigate to the Crops section and click "New Crop".
+
+    ```
+
+    POST https://api.example.com/v1/crops
+
+    ```
+
+    Include details like variety and planting date.
+  </Step>
+  <Step title="Update Growth Stage" icon="growth">
+    Edit the crop record as it progresses.
+
+````javascript
+fetch('https://api.example.com/v1/crops/{cropId}', {
+  method: 'PATCH',
+  headers: { 'Authorization': 'Bearer YOUR_API_KEY' },
+  body: JSON.stringify({
+    stage: 'vegetative',
+    notes: 'Healthy growth observed'
+  })
+});
+````
+  </Step>
+  <Step title="Forecast Harvest" icon="calendar">
+    Use built-in calculators for yield estimates.
+  </Step>
+</Steps>
+
+<Callout kind="tip">
+  Integrate weather data via the API for automated alerts on frost risks.
+</Callout>
+
+## Livestock Inventory Management
+
+Maintain accurate records of your herd or flock. Track births, health checks, and movements to ensure compliance and efficiency.
+
+<Tabs>
+  <Tab title="Add Animal" icon="plus">
+    ```
+
+    POST https://api.example.com/v1/livestock
+
+    ```
+
+    Specify tag ID, breed, and acquisition date.
+  </Tab>
+  <Tab title="Health Log" icon="activity">
+````python
+import requests
+
+response = requests.post(
+  'https://api.example.com/v1/livestock/{animalId}/health',
+  headers={'Authorization': 'Bearer YOUR_API_KEY'},
+  json={'check_date': '2024-10-15', 'weight': 450, 'notes': 'Vaccinated'}
+)
+````
+  </Tab>
+</Tabs>
+
+| Attribute     | Type    | Description                  |
+|---------------|---------|------------------------------|
+| `tagId`      | string  | Unique animal identifier     |
+| `breed`      | string  | Breed or variety             |
+| `status`     | string  | Current health status        |
+
+## Resource and Expense Logging
+
+Log fertilizers, fuel, and labor costs to monitor profitability. Categorize expenses and attach receipts for audits.
+
+<CodeGroup tabs="JavaScript,Python">
+```javascript
+const expense = await fetch('https://api.example.com/v1/expenses', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json',
+    'Authorization': 'Bearer YOUR_API_KEY'
+  },
+  body: JSON.stringify({
+    category: 'fuel',
+    amount: 150.50,
+    date: '2024-10-15',
+    description: 'Tractor refuel'
+  })
+});
+```
+
+```python
+import requests
+response = requests.post('https://api.example.com/v1/expenses',
+  json={
+    'category': 'fertilizer',
+    'amount': 250.00,
+    'date': '2024-10-15'
+  },
+  headers={'Authorization': 'Bearer YOUR_API_KEY'}
+)
+```
+</CodeGroup>
+
+## Generating Basic Reports
+
+Create summaries of yields, expenses, and inventory levels. Filter by date range or category for targeted insights.
+
+<Expandable title="Custom Report Example" default-open="true">
+  Use the Reports dashboard to select metrics.
+
+```mermaid
+graph TD
+    A[Select Date Range] --> B[Choose Metrics]
+    B --> C[Generate PDF/CSV]
+    C --> D[Download/Share]
+```
+
+  Export via API:
+
+<ParamField path="start_date" param-type="string" required="true">
+  Report start date in YYYY-MM-DD format.
+</ParamField>
+
+<ParamField path="end_date" param-type="string" required="true">
+  Report end date.
+</ParamField>
+</Expandable>
+
+<Callout kind="success">
+  Reports update in real-time as you log data.
+</Callout>
+
+These core features empower you to make data-driven decisions, reducing waste and boosting productivity on your farm.
